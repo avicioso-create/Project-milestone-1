@@ -4,6 +4,8 @@
   --surface-bg: #1e2640;   /* Blue-Grey - header, sections, footer */
   --accent: #e8222e;       /* Brand Red - matches the logo */
   --accent-hover: #ff4d57; /* Lighter red for hover/focus */
+  --accent-btn: #c41e2a;       /* ADDED: darker red behind button text (5.4:1 with white) */
+  --accent-btn-hover: #a3161f; /* ADDED: button hover (7:1 with white) */
   --text-main: #f4f5f7;    /* Off-White */
   --text-muted: #9ba4b4;   /* Soft Muted Grey */
   --error: #ff6b6b;        /* Error messages */
@@ -21,6 +23,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* ADDED: anything with the hidden attribute always stays hidden */
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -58,8 +65,9 @@ p {
   color: var(--text-muted);
 }
 
+/* FIXED: lighter red so plain text links pass contrast on dark backgrounds (4.6:1) */
 a {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 /* Visible focus for keyboard users on every link, button and input */
@@ -108,7 +116,7 @@ li {
 /* Every main action looks the same, so users know it is clickable */
 .btn {
   display: inline-block;
-  background-color: var(--accent);
+  background-color: var(--accent-btn); /* FIXED: passes WAVE contrast */
   color: var(--text-main);
   font-family: 'Oswald', sans-serif;
   font-size: 1.1rem;
@@ -124,7 +132,7 @@ li {
 
 .btn:hover,
 .btn:focus-visible {
-  background-color: var(--accent-hover);
+  background-color: var(--accent-btn-hover); /* FIXED: passes contrast on hover too */
 }
 
 /* ===== HEADER ===== */
@@ -323,9 +331,10 @@ textarea {
   transition: all 0.3s ease;
 }
 
+/* FIXED: lighter red so the hover text stays readable */
 .nav-menu a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* ===== FOOTER - Figure/Ground ===== */
@@ -357,7 +366,7 @@ textarea {
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  background-color: var(--accent);
+  background-color: var(--accent-btn); /* FIXED: passes contrast with white text */
   color: var(--text-main);
 }
 
@@ -399,5 +408,3 @@ textarea {
   }
   .content-container {
     padding: var(--space-64) 0;
-  }
-}

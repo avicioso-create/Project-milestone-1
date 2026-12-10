@@ -2,6 +2,10 @@
 // Each feature first checks that its elements exist on the page,
 // so this one file can be loaded on index.html, about.html and workout.html.
 
+// Tells the CSS that JavaScript is working (turns on animations and the phone menu).
+// If this file ever fails to load, this line never runs, so the page still shows everything.
+document.documentElement.classList.add("js");
+
 // True when the visitor turned on "reduce motion" on their device
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -452,12 +456,21 @@ function setupWeather() {
   loadWeather();
 }
 
-// Start everything (script uses "defer", so the page is already loaded)
-setupMobileNav();
-setupStickyHeader();
-setupReveal();
-setupCounters();
-setupWorkoutToggles();
-setupRepTracker();
-setupContactForm();
-setupWeather();
+// Start everything (script uses "defer", so the page is already loaded).
+// Each feature runs on its own: if one has a problem, the others still work.
+[
+  setupReveal,
+  setupMobileNav,
+  setupStickyHeader,
+  setupCounters,
+  setupWorkoutToggles,
+  setupRepTracker,
+  setupContactForm,
+  setupWeather
+].forEach(function (setup) {
+  try {
+    setup();
+  } catch (error) {
+    console.error(setup.name + " did not start:", error);
+  }
+});

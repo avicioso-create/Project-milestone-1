@@ -8,48 +8,116 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- Tells the CSS that JavaScript is on (used for animations and the mobile menu) -->
+    <script>document.documentElement.classList.add("js");</script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
-    <header class="main-header">
-        <img class="logo" src="Bmyptla.jpg" alt="Bmyptla company logo">
-        <h1>Home</h1>
-        <p>300 Routine / 2 Dumbbell Workout / Experience Calisthenics</p>
-        <p><a class="btn" href="workout.html">Browse Workouts</a></p>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Sticky top navigation -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <img class="brand-logo" src="Bmyptla.jpg" alt="">
+                <span class="brand-name">Bmyptla</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false"
+                    aria-controls="primary-nav" aria-label="Open menu">
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+            </button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="workout.html">Workout</a>
+                <a class="btn btn-small" href="about.html#contact-form">Free Assessment</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="content-container">
-        <section class="section-block">
-            <h2>Exercise with Intention</h2>
-            <p>Browse our free Calisthenics Library with only home exercises. Enjoy our Video Guide, Pictures and Instructions made by a professional Strength Coach, Mr. Adrian Vicioso, and train like the BOSS you are, at your own pace.</p>
-            <img src="300.png" alt="300 Routine logo">
+    <main id="main">
+
+        <!-- Full-screen hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow reveal">Adrian Vicioso · Strength Coach · Los Angeles</p>
+                <h1 class="reveal">Train Like the <span class="highlight">Boss</span> You Are</h1>
+                <p class="hero-sub reveal">300 Routine · 2 Dumbbell Workout · Experience Calisthenics</p>
+                <div class="hero-actions reveal">
+                    <a class="btn" href="workout.html">Browse Workouts</a>
+                    <a class="btn btn-outline" href="about.html#contact-form">Book a Free Assessment</a>
+                </div>
+            </div>
         </section>
 
-        <section class="section-block" id="weather">
-            <h2>Training Weather</h2>
-            <p id="weather-status" class="weather-status" role="status" aria-live="polite">Loading today's weather...</p>
-            <button type="button" id="weather-refresh" class="btn btn-outline">Refresh Weather</button>
-        </section>
-
-        <section class="section-block">
-            <h2>Contact Us</h2>
-            <ul class="contact-list">
-                <li><strong>Phone:</strong> 626-744-3486</li>
-                <li><strong>Email:</strong> killitwith300@300routine.com</li>
-                <li><strong>Creator:</strong> Adrian Vicioso</li>
+        <!-- Animated stat counters -->
+        <section class="stats" aria-labelledby="stats-title">
+            <h2 id="stats-title" class="sr-only">Bmyptla by the numbers</h2>
+            <ul class="stats-grid">
+                <li class="stat reveal">
+                    <span class="stat-number" data-count="27" data-suffix="+" aria-hidden="true">27+</span>
+                    <span class="sr-only">27 plus</span>
+                    <span class="stat-label">Years Coaching</span>
+                </li>
+                <li class="stat reveal">
+                    <span class="stat-number" data-count="300" aria-hidden="true">300</span>
+                    <span class="sr-only">300</span>
+                    <span class="stat-label">Reps in One Routine</span>
+                </li>
+                <li class="stat reveal">
+                    <span class="stat-number" data-count="15" aria-hidden="true">15</span>
+                    <span class="sr-only">15</span>
+                    <span class="stat-label">Team Members Led</span>
+                </li>
+                <li class="stat reveal">
+                    <span class="stat-number" data-count="2" aria-hidden="true">2</span>
+                    <span class="sr-only">2</span>
+                    <span class="stat-label">Pro Leagues: MLB &amp; NFL</span>
+                </li>
             </ul>
-            <p><a class="btn" href="about.html#contact-form">Book a Free Assessment</a></p>
         </section>
+
+        <div class="content-container">
+            <section class="section-block reveal">
+                <h2>Exercise with Intention</h2>
+                <p>Browse our free Calisthenics Library with only home exercises. Enjoy our Video Guide, Pictures and Instructions made by a professional Strength Coach, Mr. Adrian Vicioso, and train like the BOSS you are, at your own pace.</p>
+                <img class="feature-img" src="300.png" alt="300 Routine logo">
+            </section>
+
+            <!-- Weather card with icon (live API) -->
+            <section class="section-block reveal" id="weather">
+                <h2>Training Weather</h2>
+                <div class="weather-card">
+                    <span id="weather-icon" class="weather-icon" aria-hidden="true">⏳</span>
+                    <div class="weather-info">
+                        <p id="weather-temp" class="weather-temp" aria-hidden="true">--°F</p>
+                        <p id="weather-status" class="weather-status" role="status" aria-live="polite">Loading today's weather...</p>
+                    </div>
+                </div>
+                <button type="button" id="weather-refresh" class="btn btn-outline">Refresh Weather</button>
+            </section>
+
+            <section class="section-block cta-block reveal">
+                <h2>Contact Us</h2>
+                <ul class="contact-list">
+                    <li><strong>Phone:</strong> 626-744-3486</li>
+                    <li><strong>Email:</strong> killitwith300@300routine.com</li>
+                    <li><strong>Creator:</strong> Adrian Vicioso</li>
+                </ul>
+                <p><a class="btn" href="about.html#contact-form">Book a Free Assessment</a></p>
+            </section>
+        </div>
     </main>
 
     <footer id="main-footer">
-        <p>Created by Adrian Vicioso.</p>
-        <nav class="nav-menu" aria-label="Main navigation">
+        <p class="footer-brand">Bmyptla · Train like the Boss you are.</p>
+        <nav class="nav-menu" aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="workout.html">Workout</a>
         </nav>
+        <p>Created by Adrian Vicioso.</p>
     </footer>
 
 </body>

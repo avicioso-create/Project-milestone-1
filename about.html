@@ -8,133 +8,161 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
-    <header class="main-header">
-        <img class="logo" src="Bmyptla.jpg" alt="Bmyptla company logo">
-        <h1>About Us</h1>
-        <p>Adrian Vicioso started Bmyptla with the idea of helping people all over the Los Angeles area, no matter their status, and making every client a real athlete. Mr. Vicioso started this journey 27 years ago, and now he is one of the most prepared Strength Coaches in the industry.</p>
-        <p>Unlock your inner athlete with us and our experienced trainers, nutritionist and life coaches.</p>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <img class="brand-logo" src="Bmyptla.jpg" alt="">
+                <span class="brand-name">Bmyptla</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false"
+                    aria-controls="primary-nav" aria-label="Open menu">
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+            </button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html" aria-current="page">About</a>
+                <a href="workout.html">Workout</a>
+                <a class="btn btn-small" href="about.html#contact-form">Free Assessment</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="content-container">
-        <section class="section-block" id="about">
-            <h2>Meet Our Team</h2>
-            <p>Trainers who have a true interest in you:</p>
+    <main id="main">
 
-            <div class="grid-layout">
-                <div class="card">
-                    <h3>Elisa</h3>
-                    <img src="5o848w.jpg" alt="Elisa, personal trainer, and kick-boxer">
-                    <p>Intense trainer, always eager to help.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Susana</h3>
-                    <img src="Susana.jpg" alt="Susana, strength and speed coach">
-                    <p>Our powerhouse. If you want quick results, you are going to get them.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Elizabeth</h3>
-                    <img src="elizabeth.jpg" alt="Elizabeth, nutritionist">
-                    <p>Our awesome nutritionist will get you to your goals in no time.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Adrian</h3>
-                    <img src="adrian.jpg" alt="Adrian Vicioso, founder">
-                    <p>Our founder and leader.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Ariana</h3>
-                    <img src="ariana.jpg" alt="Ariana, trainer">
-                    <p>Our down-to-earth, kind expert.</p>
-                </div>
+        <section class="page-hero">
+            <div class="hero-content">
+                <p class="eyebrow reveal">The People Behind Bmyptla</p>
+                <h1 class="reveal">About <span class="highlight">Us</span></h1>
+                <p class="reveal">Adrian Vicioso started Bmyptla with the idea of helping people all over the Los Angeles area, no matter their status, and making every client a real athlete. Mr. Vicioso started this journey 27 years ago, and now he is one of the most prepared Strength Coaches in the industry.</p>
+                <p class="reveal">Unlock your inner athlete with us and our experienced trainers, nutritionist and life coaches.</p>
             </div>
         </section>
 
-        <section class="section-block" id="contact-form">
-            <h2>Contact Us</h2>
-            <ul class="contact-list">
-                <li><strong>Phone:</strong> 626-744-3486</li>
-                <li><strong>Email:</strong> killitwith300@300routine.com</li>
-                <li><strong>Creator:</strong> Adrian Vicioso</li>
-            </ul>
+        <div class="content-container">
+            <section class="section-block reveal" id="about">
+                <h2>Meet Our Team</h2>
+                <p>Trainers who have a true interest in you:</p>
 
-            <h3>Book a Free Assessment</h3>
-            <p>Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
-
-            <!-- Error summary: screen readers announce it -->
-            <div id="form-errors" class="error-summary" role="alert" hidden></div>
-
-            <form id="contactForm" action="#" method="post" novalidate>
-
-                <fieldset>
-                    <legend>Your Information</legend>
-
-                    <div class="field">
-                        <label for="name">Full name <span aria-hidden="true">*</span></label>
-                        <input type="text" id="name" name="name" autocomplete="name"
-                               required aria-required="true" aria-describedby="name-error">
-                        <p id="name-error" class="error-msg" hidden></p>
+                <div class="grid-layout">
+                    <div class="card reveal">
+                        <h3>Elisa</h3>
+                        <img src="5o848w.jpg" alt="Elisa, personal trainer, and kick-boxer">
+                        <p>Intense trainer, always eager to help.</p>
                     </div>
 
-                    <div class="field">
-                        <label for="email">Email <span aria-hidden="true">*</span></label>
-                        <input type="email" id="email" name="email" autocomplete="email"
-                               required aria-required="true" aria-describedby="email-hint email-error">
-                        <p id="email-hint" class="hint">Example: name@email.com</p>
-                        <p id="email-error" class="error-msg" hidden></p>
+                    <div class="card reveal">
+                        <h3>Susana</h3>
+                        <img src="Susana.jpg" alt="Susana, strength and speed coach">
+                        <p>Our powerhouse. If you want quick results, you are going to get them.</p>
                     </div>
 
-                    <div class="field">
-                        <label for="phone">Phone (optional)</label>
-                        <input type="tel" id="phone" name="phone" autocomplete="tel">
+                    <div class="card reveal">
+                        <h3>Elizabeth</h3>
+                        <img src="elizabeth.jpg" alt="Elizabeth, nutritionist">
+                        <p>Our awesome nutritionist will get you to your goals in no time.</p>
                     </div>
-                </fieldset>
 
-                <fieldset aria-describedby="goal-error">
-                    <legend>What is your main goal? <span aria-hidden="true">*</span></legend>
+                    <div class="card reveal">
+                        <h3>Adrian</h3>
+                        <img src="adrian.jpg" alt="Adrian Vicioso, founder">
+                        <p>Our founder and leader.</p>
+                    </div>
 
-                    <div class="radio">
-                        <input type="radio" id="goal-strength" name="goal" value="strength" required>
-                        <label for="goal-strength">Build strength</label>
+                    <div class="card reveal">
+                        <h3>Ariana</h3>
+                        <img src="ariana.jpg" alt="Ariana, trainer">
+                        <p>Our down-to-earth, kind expert.</p>
                     </div>
-                    <div class="radio">
-                        <input type="radio" id="goal-weight" name="goal" value="weight-loss">
-                        <label for="goal-weight">Lose weight</label>
-                    </div>
-                    <div class="radio">
-                        <input type="radio" id="goal-calisthenics" name="goal" value="calisthenics">
-                        <label for="goal-calisthenics">Learn calisthenics</label>
-                    </div>
-                    <p id="goal-error" class="error-msg" hidden></p>
-                </fieldset>
-
-                <div class="field">
-                    <label for="message">Message <span aria-hidden="true">*</span></label>
-                    <textarea id="message" name="message" rows="5"
-                              required aria-required="true" aria-describedby="message-error"></textarea>
-                    <p id="message-error" class="error-msg" hidden></p>
                 </div>
+            </section>
 
-                <button type="submit" class="btn">Send Message</button>
-                <p id="form-success" class="success-msg" role="status" hidden></p>
-            </form>
-        </section>
+            <section class="section-block reveal" id="contact-form">
+                <h2>Contact Us</h2>
+                <ul class="contact-list">
+                    <li><strong>Phone:</strong> 626-744-3486</li>
+                    <li><strong>Email:</strong> killitwith300@300routine.com</li>
+                    <li><strong>Creator:</strong> Adrian Vicioso</li>
+                </ul>
+
+                <h3>Book a Free Assessment</h3>
+                <p>Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+
+                <!-- Error summary: screen readers announce it -->
+                <div id="form-errors" class="error-summary" role="alert" hidden></div>
+
+                <form id="contactForm" action="#" method="post" novalidate>
+
+                    <fieldset>
+                        <legend>Your Information</legend>
+
+                        <div class="field">
+                            <label for="name">Full name <span aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" autocomplete="name"
+                                   required aria-required="true" aria-describedby="name-error">
+                            <p id="name-error" class="error-msg" hidden></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email <span aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email"
+                                   required aria-required="true" aria-describedby="email-hint email-error">
+                            <p id="email-hint" class="hint">Example: name@email.com</p>
+                            <p id="email-error" class="error-msg" hidden></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Phone (optional)</label>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel">
+                        </div>
+                    </fieldset>
+
+                    <fieldset aria-describedby="goal-error">
+                        <legend>What is your main goal? <span aria-hidden="true">*</span></legend>
+
+                        <div class="radio">
+                            <input type="radio" id="goal-strength" name="goal" value="strength" required>
+                            <label for="goal-strength">Build strength</label>
+                        </div>
+                        <div class="radio">
+                            <input type="radio" id="goal-weight" name="goal" value="weight-loss">
+                            <label for="goal-weight">Lose weight</label>
+                        </div>
+                        <div class="radio">
+                            <input type="radio" id="goal-calisthenics" name="goal" value="calisthenics">
+                            <label for="goal-calisthenics">Learn calisthenics</label>
+                        </div>
+                        <p id="goal-error" class="error-msg" hidden></p>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="message">Message <span aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="5"
+                                  required aria-required="true" aria-describedby="message-error"></textarea>
+                        <p id="message-error" class="error-msg" hidden></p>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+                    <p id="form-success" class="success-msg" role="status" hidden></p>
+                </form>
+            </section>
+        </div>
     </main>
 
     <footer id="main-footer">
-        <p>Created by Adrian Vicioso.</p>
-        <nav class="nav-menu" aria-label="Main navigation">
+        <p class="footer-brand">Bmyptla · Train like the Boss you are.</p>
+        <nav class="nav-menu" aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="workout.html">Workout</a>
         </nav>
+        <p>Created by Adrian Vicioso.</p>
     </footer>
 
 </body>
